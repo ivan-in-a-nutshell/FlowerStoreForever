@@ -1,7 +1,9 @@
 package com.example.demo.controller;
 
 import com.example.demo.item.Flower;
+import com.example.demo.service.FlowerService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -9,11 +11,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/flowers")
 public class FlowerController {
-    @GetMapping("/")
+    private final FlowerService flowerService;
+
+    public FlowerController(FlowerService flowerService) {
+        this.flowerService = flowerService;
+    }
+
+    @GetMapping
     public List<Flower> getFlowers() {
-        return List.of(
-                new Flower(10.5, 50.0, "Red", "A beautiful red rose"),
-                new Flower(7.2, 35.0, "White", "A delicate white lily")
-        );
+        return flowerService.getFlowers();
+    }
+
+    @PostMapping
+    public void addFlower(Flower flower) {
+        flowerService.addFlower(flower);
     }
 }
